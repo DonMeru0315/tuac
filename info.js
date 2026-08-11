@@ -127,7 +127,7 @@ export function setupInfoHandlers(DOMElements) {
         });
     }
 
-    // ズームとドラッグ機能
+    // 画像拡大モーダルの要素取得
     const imageModal = document.getElementById('image-modal');
     const imageModalContent = document.getElementById('image-modal-content');
     const imageModalClose = document.querySelector('.image-modal-close');
@@ -135,21 +135,33 @@ export function setupInfoHandlers(DOMElements) {
     let isDragging = false;
     let startX, startY, translateX = 0, translateY = 0;
 
+    // モーダルを閉じる関数
     const closeImageModal = () => {
         imageModal.classList.remove('show');
-        scale = 1; translateX = 0; translateY = 0;
+        scale = 1;
+        translateX = 0;
+        translateY = 0;
         imageModalContent.style.transform = `translate(0px, 0px) scale(1)`;
     };
 
-    if (imageModalClose) imageModalClose.addEventListener('click', closeImageModal);
+    if (imageModalClose) {
+        imageModalClose.addEventListener('click', closeImageModal);
+    }
+    
     if (imageModal) {
+        // モーダル背景クリックで閉じる
         imageModal.addEventListener('click', (e) => {
             if (e.target === imageModal) closeImageModal();
         });
+        
+        // モーダル上のタッチ操作による背面スクロールを完全に無効化
+        imageModal.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
     }
 
+    // ズームとドラッグ機能の実装
     if (imageModalContent) {
-        // PC: ホイールズーム
         imageModalContent.addEventListener('wheel', (e) => {
             e.preventDefault();
             scale += e.deltaY * -0.01;
@@ -157,7 +169,6 @@ export function setupInfoHandlers(DOMElements) {
             imageModalContent.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
         });
 
-        // PC/スマホ共通: ドラッグ移動開始
         imageModalContent.addEventListener('mousedown', (e) => {
             if (scale > 1) {
                 isDragging = true;
@@ -179,11 +190,11 @@ export function setupInfoHandlers(DOMElements) {
             translateY = e.clientY - startY;
             imageModalContent.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
         });
-
-        // スマホ: ピンチズームとスワイプ移動
+        
+        // スマホ向けタッチイベント
         let initialPinchDistance = null;
         let initialScale = 1;
-
+        
         imageModalContent.addEventListener('touchstart', (e) => {
             if (e.touches.length === 2) {
                 initialPinchDistance = Math.hypot(
@@ -197,7 +208,7 @@ export function setupInfoHandlers(DOMElements) {
                 startY = e.touches[0].clientY - translateY;
             }
         }, { passive: false });
-
+        
         imageModalContent.addEventListener('touchmove', (e) => {
             if (e.touches.length === 2) {
                 e.preventDefault();
@@ -215,10 +226,14 @@ export function setupInfoHandlers(DOMElements) {
                 imageModalContent.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
             }
         }, { passive: false });
-
+        
         imageModalContent.addEventListener('touchend', (e) => {
-            if (e.touches.length < 2) initialPinchDistance = null;
-            if (e.touches.length === 0) isDragging = false;
+            if (e.touches.length < 2) {
+                initialPinchDistance = null;
+            }
+            if (e.touches.length === 0) {
+                 isDragging = false;
+            }
         });
     }
 

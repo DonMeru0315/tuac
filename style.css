@@ -100,10 +100,10 @@ button{cursor:pointer;font-family:inherit;}
 .wiki-list-updater{color:var(--danger);font-weight:bold;margin-left:auto;}
 #wiki-article-view .article-content{background:#fff;padding:1.5rem;border:1px solid #ddd;min-height:200px;line-height:1.7;}
 .article-content img{max-width:100%;height:auto;object-fit:contain;border-radius:4px;cursor:zoom-in;}
-#image-modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;overflow:hidden;background-color:rgba(0,0,0,0.9);align-items:center;justify-content:center;}
+#image-modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;overflow:hidden;background-color:rgba(0,0,0,0.9);align-items:center;justify-content:center;touch-action:none;overscroll-behavior:none;}
 #image-modal.show{display:flex;}
-#image-modal-content{max-width:95%;max-height:95%;object-fit:contain;cursor:grab;transform:scale(1) translate(0px,0px);transition:transform 0.1s ease-out;transform-origin:center center;}
-.image-modal-close{position:absolute;top:15px;right:35px;color:#f1f1f1;font-size:40px;font-weight:bold;transition:0.3s;cursor:pointer;z-index:10000;}
+#image-modal-content{max-width:95%;max-height:95%;object-fit:contain;cursor:grab;transform:scale(1) translate(0px,0px);transform-origin:center center;will-change:transform;}
+.image-modal-close{position:absolute;top:15px;right:35px;color:#f1f1f1;font-size:40px;font-weight:bold;cursor:pointer;z-index:10000;}
 .image-modal-close:hover,.image-modal-close:focus{color:#bbb;text-decoration:none;}
 .article-actions{display:flex;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap;}
 .article-actions button{flex:1;min-width:100px;padding:10px;border-radius:5px;border:none;cursor:pointer;font-weight:bold;}
