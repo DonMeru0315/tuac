@@ -127,6 +127,101 @@ export function setupInfoHandlers(DOMElements) {
         });
     }
 
+    // ズームとドラッグ機能
+    const imageModal = document.getElementById('image-modal');
+    const imageModalContent = document.getElementById('image-modal-content');
+    const imageModalClose = document.querySelector('.image-modal-close');
+    let scale = 1;
+    let isDragging = false;
+    let startX, startY, translateX = 0, translateY = 0;
+
+    const closeImageModal = () => {
+        imageModal.classList.remove('show');
+        scale = 1; translateX = 0; translateY = 0;
+        imageModalContent.style.transform = `translate(0px, 0px) scale(1)`;
+    };
+
+    if (imageModalClose) imageModalClose.addEventListener('click', closeImageModal);
+    if (imageModal) {
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) closeImageModal();
+        });
+    }
+
+    if (imageModalContent) {
+        // PC: ホイールズーム
+        imageModalContent.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            scale += e.deltaY * -0.01;
+            scale = Math.min(Math.max(1, scale), 5);
+            imageModalContent.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+        });
+
+        // PC/スマホ共通: ドラッグ移動開始
+        imageModalContent.addEventListener('mousedown', (e) => {
+            if (scale > 1) {
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                imageModalContent.style.cursor = 'grabbing';
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            imageModalContent.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            translateX = e.clientX - startX;
+            translateY = e.clientY - startY;
+            imageModalContent.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+        });
+
+        // スマホ: ピンチズームとスワイプ移動
+        let initialPinchDistance = null;
+        let initialScale = 1;
+
+        imageModalContent.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                initialPinchDistance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                initialScale = scale;
+            } else if (e.touches.length === 1 && scale > 1) {
+                isDragging = true;
+                startX = e.touches[0].clientX - translateX;
+                startY = e.touches[0].clientY - translateY;
+            }
+        }, { passive: false });
+
+        imageModalContent.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2) {
+                e.preventDefault();
+                const currentPinchDistance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                const zoomRatio = currentPinchDistance / initialPinchDistance;
+                scale = Math.min(Math.max(1, initialScale * zoomRatio), 5);
+                imageModalContent.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+            } else if (e.touches.length === 1 && isDragging) {
+                e.preventDefault();
+                translateX = e.touches[0].clientX - startX;
+                translateY = e.touches[0].clientY - startY;
+                imageModalContent.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+            }
+        }, { passive: false });
+
+        imageModalContent.addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) initialPinchDistance = null;
+            if (e.touches.length === 0) isDragging = false;
+        });
+    }
+
     // Wiki記事内のクリック（戻る、編集、削除）
     DOMElements.wikiArticleView.addEventListener('click', async e => {
         const id = e.target.dataset.id;
@@ -175,7 +270,15 @@ export function setupInfoHandlers(DOMElements) {
                 showWikiList(DOMElements); // DOMElements を渡す
             }
         }
+        // 画像クリックでモーダル表示
+        if (e.target.tagName === 'IMG' && e.target.closest('.article-content')) {
+            imageModalContent.src = e.target.src;
+            imageModal.classList.add('show');
+            return;
+        }
     });
+
+
 }
 
 // WikiデータをDBから取得してキャッシュし、初期表示する
