@@ -55,26 +55,6 @@
                     <button id="logout-button" class="logout-button-small">ログアウト</button>
                 </div>
             </div>
-            <div id="profile-modal" class="modal-background hidden">
-                <div class="modal-content">
-                    <h3>部員情報の編集</h3>
-                    <form id="profile-form">
-                        <label>名前</label>
-                        <div style="display:flex; gap:10px; margin-bottom: 0.5rem;">
-                            <input type="text" id="profile-last-name" placeholder="姓" required style="margin-bottom:0;">
-                            <input type="text" id="profile-first-name" placeholder="名" required style="margin-bottom:0;">
-                        </div>
-                        <label for="profile-student-id">学生番号</label>
-                        <input type="text" id="profile-student-id" required>
-                        <label for="profile-department">学部</label>
-                        <input type="text" id="profile-department" required>
-                        <div class="modal-buttons">
-                            <button type="button" class="cancel-button">キャンセル</button>
-                            <button type="submit">保存する</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
         </div>
     </header>
 
@@ -288,6 +268,26 @@
     </div>
     
     <div id="login-prompt" class="center-message"><p>ログインまたは新規登録してください</p></div>
+    <div id="profile-modal" class="modal-background hidden">
+                <div class="modal-content">
+                    <h3>部員情報の編集</h3>
+                    <form id="profile-form">
+                        <label>名前</label>
+                        <div style="display:flex; gap:10px; margin-bottom: 0.5rem;">
+                            <input type="text" id="profile-last-name" placeholder="姓" required style="margin-bottom:0;">
+                            <input type="text" id="profile-first-name" placeholder="名" required style="margin-bottom:0;">
+                        </div>
+                        <label for="profile-student-id">学生番号</label>
+                        <input type="text" id="profile-student-id" required>
+                        <label for="profile-department">学部</label>
+                        <input type="text" id="profile-department" required>
+                        <div class="modal-buttons">
+                            <button type="button" class="cancel-button">キャンセル</button>
+                            <button type="submit">保存する</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
 
     <div id="vehicle-modal" class="modal-background hidden">
         <div class="modal-content">

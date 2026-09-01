@@ -3,28 +3,28 @@
 html{-webkit-text-size-adjust:100%;box-sizing:border-box;}
 *,*::before,*::after{box-sizing:inherit;}
 body{font-family:"Meiryo","Hiragino Kaku Gothic ProN","MS PGothic",sans-serif;font-size:18px;background-color:var(--bg-gray);color:var(--text);margin:0;display:flex;flex-direction:column;min-height:100svh;overflow-x:hidden;width:100%;overscroll-behavior-y:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
-button,input,select,textarea,.nav-button,.action-link-button{touch-action:manipulation;}
+button,input,select,textarea,.nav-button,.action-link-button { touch-action:manipulation;max-width:100%;box-sizing:border-box; }
 button:disabled{opacity:0.6;cursor:not-allowed;filter:grayscale(40%);}
-.offline-banner{position:fixed;top:0;left:0;width:100%;background-color:var(--danger);color:white;text-align:center;padding:10px;padding-top:max(10px,env(safe-area-inset-top));font-size:0.85rem;font-weight:bold;z-index:9999;transition:transform 0.3s ease-in-out;transform:translateY(-100%);box-shadow:0 2px 10px rgba(0,0,0,0.2);}
+.offline-banner { position:fixed;top:0;left:0;width:100%;background-color:var(--danger);color:white;text-align:center;padding:10px;padding-top:max(10px,env(safe-area-inset-top));font-size:0.85rem;font-weight:bold;z-index:9999;transition:transform 0.3s ease-in-out;transform:translateY(-100%);box-shadow:0 2px 10px rgba(0,0,0,0.2);box-sizing:border-box; }
 .offline-banner.show{transform:translateY(0);}
 main{max-width:1200px;margin:0 auto;padding:2rem 5%;width:100%;box-sizing:border-box;}
 
 /* ヘッダー & フッター */
 header{background-color:var(--accent);color:white;padding:1rem 5%;padding-top:max(1rem,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-header h1{margin:0;font-size:1.5rem;}
+header h1 { margin:0;font-size:1.5rem;max-width:100%;word-wrap:break-word; }
 footer{margin-top:auto;padding:2rem 5%;padding-bottom:max(2rem,env(safe-area-inset-bottom));text-align:center;border-top:1px solid #e9ecef;background-color:#f8f9fa;color:var(--text-light);flex-shrink:0;}
 .copyright{font-size:0.8rem;margin:0;color:#adb5bd;}
-.contact-link{display:inline-block;color:var(--text-light);text-decoration:none;font-size:0.9rem;margin-bottom:0.5rem;border-bottom:1px dashed #adb5bd;transition:0.2s;}
+.contact-link { display:inline-block;color:var(--text-light);text-decoration:none;font-size:0.9rem;margin-bottom:0.5rem;border-bottom:1px dashed #adb5bd;transition:0.2s;max-width:100%;word-wrap:break-word; }
 .contact-link:hover{color:var(--accent);border-bottom-color:var(--accent);}
-#install-prompt-banner{position:fixed;bottom:0;left:0;width:100%;background-color:var(--accent);color:white;padding:12px 5%;padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;box-shadow:0 -4px 10px rgba(0,0,0,0.15);z-index:10000;box-sizing:border-box;}
+#install-prompt-banner { position:fixed;bottom:0;left:0;width:100%;background-color:var(--accent);color:white;padding:12px 5%;padding-bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;box-shadow:0 -4px 10px rgba(0,0,0,0.15);z-index:10000;box-sizing:border-box;flex-wrap:wrap;gap:10px; }
 #install-prompt-text{font-size:0.9rem;font-weight:bold;flex-grow:1;margin-right:10px;line-height:1.3;}
 #install-prompt-btn{background-color:white;color:var(--accent);font-weight:bold;padding:6px 12px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,0.2);}
-#install-prompt-close{background:transparent;color:white;border:1px solid rgba(255,255,255,0.5);border-radius:50%;width:30px;height:30px;display:flex;justify-content:center;align-items:center;padding:0;}
+#install-prompt-close { background:transparent;color:white;border:1px solid rgba(255,255,255,0.5);border-radius:50%;width:30px;height:30px;display:flex;justify-content:center;align-items:center;padding:0;flex-shrink:0; }
 
 /* ナビゲーション */
-#main-nav{display:flex;background-color:#fff;border-bottom:1px solid #eee;padding:0;}
+#main-nav { display:flex;background-color:#fff;border-bottom:1px solid #eee;padding:0;flex-wrap:wrap; }
 .sp-br{display:none;}
-.nav-button{flex:1;font-size:1rem;line-height:1.3;padding:0.5rem 0;border:none;background:transparent;color:#888;display:flex;align-items:center;justify-content:center;flex-direction:column;height:60px;position:relative;border-radius:0;}
+.nav-button { flex:1;min-width:60px;font-size:1rem;line-height:1.3;padding:0.5rem 0;border:none;background:transparent;color:#888;display:flex;align-items:center;justify-content:center;flex-direction:column;height:60px;position:relative;border-radius:0;box-sizing:border-box; }
 .nav-button.active{color:#E65C00;background:transparent;font-weight:bold;}
 .nav-button.active::after{content:'';position:absolute;bottom:0;left:20%;width:60%;height:3px;background-color:#E65C00;border-radius:4px 4px 0 0;}
 #info-nav,#detail-nav{display:flex;margin-bottom:1rem;border-bottom:1px solid #ddd;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
@@ -33,11 +33,11 @@ footer{margin-top:auto;padding:2rem 5%;padding-bottom:max(2rem,env(safe-area-ins
 .info-nav-button.active,.detail-nav-button.active{color:var(--accent);font-weight:bold;border-bottom:3px solid var(--accent);background-color:#f8f9fa;}
 
 /* フォーム & UI共通 */
-input,select,textarea{width:100%;padding:0.5rem;margin-bottom:0.5rem;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;}
-label{display:block;margin:1rem 0 0.25rem;font-weight:bold;}
-button{cursor:pointer;font-family:inherit;}
+input,select,textarea { width:100%;padding:0.5rem;margin-bottom:0.5rem;border:1px solid #ccc;border-radius:4px;box-sizing:border-box;max-width:100%; }
+label { display:block;margin:1rem 0 0.25rem;font-weight:bold;max-width:100%;word-wrap:break-word; }
+button { cursor:pointer;font-family:inherit;max-width:100%;white-space:normal; }
 .primary-button,#auth-button,#logout-button,.modal-buttons button{padding:0.25rem 0.5rem;border:none;border-radius:5px;font-size:1rem;color:white;}
-.primary-button{background-color:var(--primary);margin-bottom:1rem;}
+.primary-button { background-color:var(--primary);margin-bottom:1rem;display:inline-block;width:auto;max-width:100%;box-sizing:border-box; }
 .cancel-button{background-color:var(--text-light);}
 .delete-button{background-color:var(--danger);color:white;font-size:1rem;}
 .edit-button{background-color:var(--warning);font-size:1rem;}
@@ -47,58 +47,61 @@ button{cursor:pointer;font-family:inherit;}
 #back-to-list-button{background:none;border:1px solid var(--text-light);color:var(--text-light);padding:0.5rem 1rem;margin-bottom:0;flex-shrink:0;}
 
 /* 認証 & モーダル */
-#login-register-area{text-align:center;}
+#login-register-area { text-align:center;width:100%;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:0 10px; }
 #login-register-area h3{margin:0 0 0.5rem;}
-#auth-form input{display:inline-block;width:200px;}
-#auth-button,#logout-button{width:50%;}
-#toggle-mode-button{background:none;border:none;color:white;text-decoration:underline;padding:0.5rem;}
-.modal-background{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;z-index:1000;overscroll-behavior:contain;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
-.modal-content{background:white;padding:2rem;border-radius:8px;width:90%;max-width:500px;box-shadow:0 5px 15px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;overscroll-behavior:contain;}
-.modal-buttons{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
-.modal-buttons-right{display:flex;gap:1rem;}
+#auth-form { width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box; }
+#auth-form input{width:100%;box-sizing:border-box;}
+#auth-name-group { width:100%;box-sizing:border-box;display:flex;gap:10px; }
+#auth-name-group input{min-width:0;flex:1;}
+#auth-button,#logout-button { width:100%;max-width:150px;box-sizing:border-box; }
+#toggle-mode-button { background:none;border:none;color:white;text-decoration:underline;padding:0.5rem;width:100%;max-width:300px;box-sizing:border-box;white-space:normal; }
+.modal-background { position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;z-index:1000;overscroll-behavior:contain;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box; }
+.modal-content { background:white;padding:2rem;border-radius:8px;width:90%;max-width:500px;box-shadow:0 5px 15px rgba(0,0,0,0.3);max-height:90vh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box; }
+.modal-buttons { margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap; }
+.modal-buttons-right { display:flex;gap:1rem;flex-wrap:wrap;flex:1;justify-content:flex-end; }
 .modal-buttons [type="submit"]{background-color:var(--primary);}
-.modal-header-flex{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--accent);padding-bottom:5px;margin-bottom:10px;}
-.modal-header-title{margin:0;padding:0;border:none;}
+.modal-header-flex { display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--accent);padding-bottom:5px;margin-bottom:10px;flex-wrap:wrap;gap:10px; }
+.modal-header-title { margin:0;padding:0;border:none;max-width:100%;word-wrap:break-word; }
 .modal-edit-toggle{background:none;border:none;font-size:1.2rem;cursor:pointer;}
 
 /* カード共通 */
-.vehicle-card,.history-item,.wiki-list-item,.setup-item,.attendance-item,.location-card{background:#fff;padding:0.5rem;border-radius:8px;margin-bottom:0.1rem;border:1px solid #ddd;box-shadow:0 2px 5px rgba(0,0,0,0.05);position:relative;}
-.view-mode-input{background-color:transparent !important;border:none !important;color:var(--text) !important;padding:0 !important;appearance:none;resize:none;}
+.vehicle-card,.history-item,.wiki-list-item,.setup-item,.attendance-item,.location-card { background:#fff;padding:0.5rem;border-radius:8px;margin-bottom:0.1rem;border:1px solid #ddd;box-shadow:0 2px 5px rgba(0,0,0,0.05);position:relative;width:100%;box-sizing:border-box; }
+.view-mode-input { background-color:transparent !important;border:none !important;color:var(--text) !important;padding:0 !important;appearance:none;resize:none;max-width:100%;white-space:normal;word-break:break-all; }
 .view-mode-input:disabled{opacity:1 !important;color:var(--text) !important;}
 
 /* 車両管理 */
 #vehicle-list-container{display:flex;flex-direction:column;gap:8px;padding-bottom:20px;}
-.vehicle-card{margin-bottom:0;padding:15px;border-radius:12px;border:2px solid #f0f0f0;border-left:5px solid var(--accent);display:flex;align-items:center;gap:15px;cursor:pointer;transition:0.1s;-webkit-tap-highlight-color:transparent;}
+.vehicle-card { margin-bottom:0;padding:15px;border-radius:12px;border:2px solid #f0f0f0;border-left:5px solid var(--accent);display:flex;align-items:center;gap:15px;cursor:pointer;transition:0.1s;-webkit-tap-highlight-color:transparent;width:100%;box-sizing:border-box;flex-wrap:wrap; }
 .vehicle-card:active{background-color:#fafafa;transform:scale(0.98);}
 .vehicle-icon-box{width:45px;height:45px;background:#fff5eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
-.vehicle-info{flex-grow:1;display:flex;flex-direction:column;justify-content:center;}
-.vehicle-info h3{margin:0;font-size:1.05rem;font-weight:bold;line-height:1.4;}
-.vehicle-meta{font-size:0.8rem;color:#888;margin-top:3px;display:flex;align-items:center;gap:8px;}
+.vehicle-info { flex-grow:1;display:flex;flex-direction:column;justify-content:center;min-width:0; }
+.vehicle-info h3 { margin:0;font-size:1.05rem;font-weight:bold;line-height:1.4;white-space:normal;word-break:break-all; }
+.vehicle-meta { font-size:0.8rem;color:#888;margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
 .maker-badge{background:#eee;color:#555;padding:2px 6px;border-radius:4px;font-size:0.7rem;font-weight:bold;}
 .vehicle-arrow{color:#ccc;font-size:1.2rem;font-weight:bold;}
-.detail-header-group{display:flex;align-items:center;gap:15px;margin-bottom:1rem;}
+.detail-header-group { display:flex;align-items:center;gap:15px;margin-bottom:1rem;flex-wrap:wrap; }
 #basic-info-content{background:#fff;padding:1rem;border-radius:8px;border:1px solid #eee;}
-#basic-info-content p{font-size:1.1rem;margin:0.5rem 0;border-bottom:1px dashed #eee;padding-bottom:0.25rem;display:flex;justify-content:space-between;}
+#basic-info-content p { font-size:1.1rem;margin:0.5rem 0;border-bottom:1px dashed #eee;padding-bottom:0.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;word-break:break-all; }
 #basic-info-content strong{color:#555;font-size:0.9rem;}
-.card-actions{position:absolute;top:1rem;right:1rem;display:flex;gap:0.5rem;}
+.card-actions { position:absolute;top:1rem;right:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:flex-end; }
 .card-actions button{padding:0.5rem 1rem;font-size:0.9rem;}
 
 /* 予備部品 */
 .spare-part-item{cursor:pointer;}
 .spare-part-item:hover{background-color:#f8f9fa;}
 .spare-part-layout{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;}
-.part-main-info{flex-basis:300px;flex-grow:2;}
+.part-main-info { flex-basis:300px;flex-grow:2;min-width:0; }
 .part-stock-info{flex-basis:200px;flex-grow:1;text-align:right;color:#495057;}
-.part-name{font-size:1.1rem;font-weight:bold;display:block;}
-.part-notes{font-size:0.9rem;background:#f9f9f9;padding:0.5rem;border-radius:4px;margin-top:0.5rem;}
+.part-name { font-size:1.1rem;font-weight:bold;display:block;word-wrap:break-word; }
+.part-notes { font-size:0.9rem;background:#f9f9f9;padding:0.5rem;border-radius:4px;margin-top:0.5rem;word-wrap:break-word;width:100%;box-sizing:border-box; }
 
 /* Wiki */
 .wiki-list-item:hover{background:#f8f9fa;cursor:pointer;}
-.wiki-list-title{font-size:1.15rem;font-weight:bold;margin-bottom:0.5rem;}
+.wiki-list-title { font-size:1.15rem;font-weight:bold;margin-bottom:0.5rem;word-break:break-all; }
 .wiki-list-meta{font-size:0.85rem;color:#555;display:flex;gap:0.75rem;flex-wrap:wrap;}
 .wiki-difficulty{padding:2px 6px;border-radius:4px;background:#eee;font-size:0.8rem;}
 .wiki-list-updater{color:var(--danger);font-weight:bold;margin-left:auto;}
-#wiki-article-view .article-content{background:#fff;padding:1.5rem;border:1px solid #ddd;min-height:200px;line-height:1.7;}
+#wiki-article-view .article-content { background:#fff;padding:1.5rem;border:1px solid #ddd;min-height:200px;line-height:1.7;box-sizing:border-box;width:100%;overflow-wrap:break-word; }
 .article-content img{max-width:100%;height:auto;object-fit:contain;border-radius:4px;cursor:zoom-in;}
 #image-modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;overflow:hidden;background-color:rgba(0,0,0,0.9);align-items:center;justify-content:center;touch-action:none;overscroll-behavior:none;}
 #image-modal.show{display:flex;}
@@ -106,17 +109,17 @@ button{cursor:pointer;font-family:inherit;}
 .image-modal-close{position:absolute;top:15px;right:35px;color:#f1f1f1;font-size:40px;font-weight:bold;cursor:pointer;z-index:10000;}
 .image-modal-close:hover,.image-modal-close:focus{color:#bbb;text-decoration:none;}
 .article-actions{display:flex;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border);flex-wrap:wrap;}
-.article-actions button{flex:1;min-width:100px;padding:10px;border-radius:5px;border:none;cursor:pointer;font-weight:bold;}
+.article-actions button { flex:1;min-width:100px;padding:10px;border-radius:5px;border:none;cursor:pointer;font-weight:bold;box-sizing:border-box; }
 .article-actions .edit-button{background-color:var(--primary);color:white;}
 .article-actions .delete-button{background-color:transparent;border:2px solid var(--danger)!important;color:var(--danger);}
-.ql-editor h2,.ql-editor h3{border:none !important;background:transparent !important;padding:0 !important;margin-top:1rem !important;margin-bottom:0.5rem !important;color:var(--text) !important;font-weight:bold !important;}
+.ql-editor h2,.ql-editor h3 { border:none !important;background:transparent !important;padding:0 !important;margin-top:1rem !important;margin-bottom:0.5rem !important;color:var(--text) !important;font-weight:bold !important;word-break:break-all; }
 .ql-editor h2{font-size:1.5em !important;}
 .ql-editor h3{font-size:1.2em !important;}
-.wiki-prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
-.wiki-section{background:#f8f9fa;border:1px solid #e9ecef;border-radius:6px;padding:1rem;}
+.wiki-prep-grid { display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1rem;margin-bottom:1.5rem;width:100%; }
+.wiki-section { background:#f8f9fa;border:1px solid #e9ecef;border-radius:6px;padding:1rem;box-sizing:border-box;width:100%; }
 .wiki-section h3{margin:0 0 0.5rem;font-size:1rem;border-bottom:1px dashed #ced4da;padding-bottom:5px;}
-.wiki-notice-box{background:#fff3cd;border:1px solid #ffeeba;color:#856404;padding:1rem;border-radius:6px;margin-bottom:1.5rem;}
-.wiki-ref-link{display:inline-block;padding:6px 12px;background:#fff;border:1px solid #dee2e6;border-radius:20px;text-decoration:none;color:#007bff;font-size:0.9rem;}
+.wiki-notice-box { background:#fff3cd;border:1px solid #ffeeba;color:#856404;padding:1rem;border-radius:6px;margin-bottom:1.5rem;box-sizing:border-box;width:100%; }
+.wiki-ref-link { display:inline-block;padding:6px 12px;background:#fff;border:1px solid #dee2e6;border-radius:20px;text-decoration:none;color:#007bff;font-size:0.9rem;max-width:100%;word-break:break-all; }
 .wiki-ref-link:hover{background:#e2e6ea;}
 
 /* ツール & 場所 */
