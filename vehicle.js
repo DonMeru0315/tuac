@@ -89,7 +89,9 @@ export function setupVehicleHandlers(DE, showModule, showDetailTab, onVehicleCli
         f.querySelector('#setup-comment').value = d.comment || '';
     });
     handleEditClick(DE.sparePartsContainer, '.spare-part-item', 'spare_parts', DE.sparePartModal, DE.sparePartForm, '予備部品を編集', (d, id, f, m) => {
-        m.dataset.editingId = id; ['name','partNumber','quantity','location','notes'].forEach(k => f.querySelector(`#part-${k.replace(/[A-Z]/g, l => '-' + l.toLowerCase())}`).value = d[k] || '');
+        m.dataset.editingId = id;
+        const map = { name: '#part-name', partNumber: '#part-number', quantity: '#part-quantity', location: '#part-location', notes: '#part-notes' };
+        Object.entries(map).forEach(([k, sel]) => { const el = f.querySelector(sel); if (el) el.value = d[k] || ''; });
     });
 
     // 各種サブミット処理

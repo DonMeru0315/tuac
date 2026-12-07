@@ -68,6 +68,15 @@ function ensureDOMElements(DOMElements) {
     }
 }
 
+// 項目(ラベル+入力欄)の表示/非表示を切り替える
+function setFieldVisible(DOMElements, inputId, visible) {
+    const form = DOMElements.eventForm;
+    const input = form.querySelector('#' + inputId);
+    const label = form.querySelector(`label[for="${inputId}"]`);
+    if (input) input.classList.toggle('hidden', !visible);
+    if (label) label.classList.toggle('hidden', !visible);
+}
+
 // モーダルの状態（新規、閲覧、編集）を切り替えるヘルパー関数
 function setEventModalMode(DOMElements, mode) {
     if (mode === 'view') {
@@ -80,9 +89,15 @@ function setEventModalMode(DOMElements, mode) {
             input.disabled = true;
             input.classList.add('view-mode-input');
         });
-        DOMElements.timeWrapper.classList.remove('hidden');
-        DOMElements.locationWrapper.classList.remove('hidden');
-        DOMElements.notesWrapper.classList.remove('hidden');
+        const form = DOMElements.eventForm;
+        const hasGroup = !!form.querySelector('#event-group').value;
+        const hasTime = !!form.querySelector('#event-time').value;
+        const hasLocation = !!form.querySelector('#event-location').value;
+        const hasNotes = !!form.querySelector('#event-notes').value;
+        setFieldVisible(DOMElements, 'event-group', hasGroup);
+        DOMElements.timeWrapper.classList.toggle('hidden', !hasTime);
+        DOMElements.locationWrapper.classList.toggle('hidden', !hasLocation);
+        DOMElements.notesWrapper.classList.toggle('hidden', !hasNotes);
         if (DOMElements.toggleEventDetailsBtn) DOMElements.toggleEventDetailsBtn.classList.add('hidden');
         
     } else if (mode === 'edit') {
@@ -91,11 +106,14 @@ function setEventModalMode(DOMElements, mode) {
         DOMElements.saveEventButton.classList.remove('hidden');
         DOMElements.deleteEventButton.classList.remove('hidden');
         DOMElements.cancelEventButton.textContent = 'キャンセル';
-        
         DOMElements.eventInputs.forEach(input => {
             input.disabled = false;
             input.classList.remove('view-mode-input');
         });
+        setFieldVisible(DOMElements, 'event-group', true);
+        DOMElements.timeWrapper.classList.remove('hidden');
+        DOMElements.locationWrapper.classList.remove('hidden');
+        DOMElements.notesWrapper.classList.remove('hidden');
     } else if (mode === 'new') {
         DOMElements.eventModalTitle.textContent = '予定を追加';
         DOMElements.editEventToggle.classList.add('hidden');
@@ -112,6 +130,7 @@ function setEventModalMode(DOMElements, mode) {
         DOMElements.locationWrapper.classList.add('hidden');
         DOMElements.notesWrapper.classList.add('hidden');
         if (DOMElements.toggleEventDetailsBtn) DOMElements.toggleEventDetailsBtn.classList.remove('hidden');
+        setFieldVisible(DOMElements, 'event-group', true);
     }
 }
 
