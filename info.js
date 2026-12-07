@@ -18,6 +18,7 @@ export function setupInfoHandlers(DOMElements) {
     DOMElements.showAddWikiButton.addEventListener('click', () => {
         DOMElements.wikiForm.reset();
         DOMElements.wikiForm.querySelector('#wiki-id').value = '';
+        loadVehicleOptions();
         quill.root.innerHTML = '';
         DOMElements.wikiModal.querySelector('h3').textContent = 'Wikiを新規作成';
         DOMElements.wikiModal.classList.remove('hidden');
@@ -72,8 +73,11 @@ export function setupInfoHandlers(DOMElements) {
         e.preventDefault();
         const user = auth.currentUser;
         const id = DOMElements.wikiForm.querySelector('#wiki-id').value;
+        const targetSelect = DOMElements.wikiForm.querySelector('#wiki-target-vehicle');
         const data = {
             title: DOMElements.wikiForm.querySelector('#wiki-title').value,
+            targetVehicleId: targetSelect.value,
+            targetVehicleName: targetSelect.value ? targetSelect.selectedOptions[0].textContent : '',
             content: quill.root.innerHTML,
             difficulty: DOMElements.wikiForm.querySelector('#wiki-difficulty').value,
             time: DOMElements.wikiForm.querySelector('#wiki-time').value,
@@ -254,6 +258,7 @@ export function setupInfoHandlers(DOMElements) {
             form.querySelector('#wiki-parts').value = article.parts || '';
             form.querySelector('#wiki-notices').value = article.notices || '';
             form.querySelector('#wiki-links').value = article.links || '';
+            await loadVehicleOptions(article.targetVehicleId || '');
             quill.root.innerHTML = article.content;
             DOMElements.wikiModal.querySelector('h3').textContent = 'Wikiを編集';
             DOMElements.wikiModal.classList.remove('hidden');
@@ -292,8 +297,21 @@ export function setupInfoHandlers(DOMElements) {
             return;
         }
     });
+}
 
-
+// 登録済みの部車リストから「対象車両」の選択肢を作る
+async function loadVehicleOptions(selectedId = '') {
+    const select = document.getElementById('wiki-target-vehicle');
+    const snapshot = await db.collection('vehicles').orderBy('name').get();
+    select.innerHTML = '<option value="">指定なし（全般）</option>';
+    snapshot.forEach(doc => {
+        const v = doc.data();
+        const option = document.createElement('option');
+        option.value = doc.id;
+        option.textContent = v.nickname || v.name;
+        select.appendChild(option);
+    });
+    select.value = selectedId;
 }
 
 // WikiデータをDBから取得してキャッシュし、初期表示する
@@ -335,7 +353,8 @@ function renderWikiList(container, dataArray) {
             <div class="wiki-list-title">${article.title}</div>
             <div class="wiki-list-meta">
                 <span class="wiki-difficulty">${article.difficulty || '難易度不明'}</span>
-                <span>⏱ ${article.time || '時間不明'}</span>
+                <span>${article.time || '時間不明'}</span>
+                ${article.targetVehicleName ? `<span>${article.targetVehicleName}</span>` : ''}
                 <span class="wiki-list-updater">${updateInfo}</span>
             </div>
         `;
@@ -377,7 +396,8 @@ async function showWikiArticle(id, DOMElements) {
         <h2>${article.title}</h2>
         <div style="margin-bottom: 1rem; color: #555;">
             <span class="wiki-difficulty">${article.difficulty || '難易度不明'}</span>
-            <span>⏱ ${article.time || '時間不明'}</span>
+            <span>${article.time || '時間不明'}</span>
+            ${article.targetVehicleName ? `<span>${article.targetVehicleName}</span>` : ''}
             <div style="margin-top:5px;">${tagsHtml}</div>
         </div>
         

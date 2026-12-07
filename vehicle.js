@@ -65,7 +65,7 @@ export function setupVehicleHandlers(DE, showModule, showDetailTab, onVehicleCli
     initModal(DE.showAddVehicleButton, DE.vehicleForm, DE.vehicleModal, '車両を新規登録', () => DE.vehicleForm.querySelector('#vehicle-id').value = '');
     DE.vehicleForm.addEventListener('submit', async e => {
         e.preventDefault(); const id = val('#vehicle-id', DE.vehicleForm), y = val('#vehicle-year', DE.vehicleForm);
-        const data = { manufacturer: val('#vehicle-manufacturer', DE.vehicleForm), name: val('#vehicle-name', DE.vehicleForm), grade: val('#vehicle-grade', DE.vehicleForm), year: y ? parseInt(y, 10) : null, modelCode: val('#vehicle-model-code', DE.vehicleForm), vin: val('#vehicle-vin', DE.vehicleForm) };
+        const data = { manufacturer: val('#vehicle-manufacturer', DE.vehicleForm), name: val('#vehicle-name', DE.vehicleForm), nickname: val('#vehicle-nickname', DE.vehicleForm), grade: val('#vehicle-grade', DE.vehicleForm), year: y ? parseInt(y, 10) : null, modelCode: val('#vehicle-model-code', DE.vehicleForm), vin: val('#vehicle-vin', DE.vehicleForm) };
         if (id) await db.collection('vehicles').doc(id).update({ ...data, ...getAudit(false) });
         else { const res = await db.collection('vehicles').add({ ...data, ...getAudit(true) }); if(!id) await showVehicleDetail(DE, showModule, showDetailTab, res.id); }
         DE.vehicleModal.classList.add('hidden'); if(id) await showVehicleDetail(DE, showModule, showDetailTab, id);
@@ -182,7 +182,7 @@ export function fetchVehicles(DE, onVehicleClick) {
         DE.vehicleListContainer.querySelector('.empty-msg')?.remove();
         snap.docChanges().forEach(change => {
             const v = change.doc.data(), id = change.doc.id;
-            const html = `<div class="vehicle-info"><h3>${v.name}</h3><div class="vehicle-meta"><span class="maker-badge">${v.manufacturer || '未設定'}</span><span class="model-code">${v.modelCode || ''}</span></div></div><div class="vehicle-arrow">›</div>`;
+            const html = `<div class="vehicle-info"><h3>${v.name}${v.nickname ? ` <span class="vehicle-nickname">「${v.nickname}」</span>` : ''}</h3><div class="vehicle-meta"><span class="maker-badge">${v.manufacturer || '未設定'}</span><span class="model-code">${v.modelCode || ''}</span></div></div><div class="vehicle-arrow">›</div>`;
             if (change.type === 'added') { const c = document.createElement('div'); c.className = 'vehicle-card'; c.dataset.id = id; c.innerHTML = html; DE.vehicleListContainer.appendChild(c); }
             else { const c = DE.vehicleListContainer.querySelector(`.vehicle-card[data-id="${id}"]`); if (c) { if (change.type === 'modified') c.innerHTML = html; else c.remove(); } }
         });
@@ -195,11 +195,11 @@ export async function showVehicleDetail(DE, showModule, showDetailTab, vId, init
     showDetailTab(initTab); DE.detailVehicleName.textContent = '読み込み中...'; showModule('vehicle-detail-view'); 
     const doc = await db.collection('vehicles').doc(vId).get();
     if (!doc.exists) return DE.backToListButton.click();
-    const v = doc.data(); currentVehicleId = vId; DE.detailVehicleName.textContent = `${v.manufacturer || ''} ${v.name}`;
-    DE.basicInfoContent.innerHTML = ['メーカー','車名','グレード','年式','型式','車台番号'].map((l, i) => `<p><strong>${l}:</strong> ${[v.manufacturer, v.name, v.grade, v.year, v.modelCode, v.vin][i] || '未設定'}</p>`).join('') + `<button id="edit-basic-info-button" class="edit-button">基本情報を編集</button>`;
+    const v = doc.data(); currentVehicleId = vId; DE.detailVehicleName.textContent = `${v.manufacturer || ''} ${v.name}${v.nickname ? `「${v.nickname}」` : ''}`;
+    DE.basicInfoContent.innerHTML = ['メーカー','車名','名称','グレード','年式','型式','車台番号'].map((l, i) => `<p><strong>${l}:</strong> ${[v.manufacturer, v.name, v.nickname, v.grade, v.year, v.modelCode, v.vin][i] || '未設定'}</p>`).join('') + `<button id="edit-basic-info-button" class="edit-button">基本情報を編集</button>`;
     document.getElementById('edit-basic-info-button').onclick = () => {
         const f = DE.vehicleForm; f.querySelector('#vehicle-id').value = vId;
-        ['manufacturer','name','grade','year','model-code','vin'].forEach(k => f.querySelector(`#vehicle-${k}`).value = v[k.replace(/-([a-z])/g, g => g[1].toUpperCase())] || '');
+        ['manufacturer','name','nickname','grade','year','model-code','vin'].forEach(k => f.querySelector(`#vehicle-${k}`).value = v[k.replace(/-([a-z])/g, g => g[1].toUpperCase())] || '');
         DE.vehicleModal.querySelector('h3').textContent = '基本情報を編集'; DE.vehicleModal.classList.remove('hidden');
     };
     await Promise.all([renderMaintenanceLogs(vId, DE), renderCustomizations(vId, DE), renderKanban(vId, DE), renderSetups(vId, DE), renderSpareParts(vId, DE)]);
