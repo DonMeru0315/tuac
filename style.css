@@ -208,6 +208,9 @@ h3{margin-top:0;font-size:1rem;color:#555;border-bottom:2px solid #D66000;paddin
 .date-range-label{margin-top:0;}
 .date-range-input{margin-bottom:0;}
 .date-range-separator{font-weight:bold;margin-top:1.5rem;}
+.collapsible-title{cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;-webkit-tap-highlight-color:transparent;}
+.collapsible-title::after{content:'▼';font-size:0.8rem;color:var(--text-light);transition:0.2s;}
+.collapsible-title.open::after{transform:rotate(180deg);}
 
 /* @media (max-width: 600px) スマホ用 */
 @media (max-width: 600px) {
@@ -271,4 +274,12 @@ h3{margin-top:0;font-size:1rem;color:#555;border-bottom:2px solid #D66000;paddin
     .ql-toolbar button{width:35px !important;height:35px !important;}
     #wiki-editor{font-size:16px;}
     .location-actions{flex-direction:column;font-size:1rem;}
+    #wish-total{font-size:1.1rem;margin:0.5rem 0 1rem;}
+    .wish-item{cursor:pointer;}
+    .wish-main{display:flex;justify-content:space-between;gap:0.5rem;}
+    .wish-name{font-weight:bold;font-size:1.1rem;word-break:break-all;}
+    .wish-price{font-weight:bold;white-space:nowrap;}
+    .wish-meta{display:flex;flex-wrap:wrap;gap:0.3rem 1rem;font-size:0.85rem;color:var(--text-light);margin-top:0.4rem;}
+    .wish-overdue{border-left:5px solid var(--danger);background:#fff5f5;}
+    .wish-overdue .wish-limit{color:var(--danger);font-weight:bold;}
 }

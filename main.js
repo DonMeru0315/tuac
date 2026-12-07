@@ -148,18 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     // 車両リストを読み込む
                     vehicleModule.fetchVehicles(DOMElements, (vehicleId) => vehicleModule.showVehicleDetail(DOMElements, showModule, showDetailTab, vehicleId));                
-                } else if (moduleId === 'info-module') {
-                    // 「情報共有」が押されたら、ここで初めて info.js を読み込む
-                    if (!infoModule) {
-                        infoModule = await import('./info.js');
-                    }
-                    // ハンドラをセットアップ (初回のみ)
-                    if (!isInfoSetupDone) {
-                        infoModule.setupInfoHandlers(DOMElements);
-                        isInfoSetupDone = true;
-                    }
-                    // Wikiリストを表示
-                    infoModule.showWikiList(DOMElements);
+                } else if (moduleId === 'want-module') {
+                    const wishlistModule = await import('./wishlist.js');
+                    wishlistModule.setupWishlist();
+                    wishlistModule.loadWishlist();
                 } else if (moduleId === 'practice-module') {
                     // 「部活日程」は読み込み済みのはず (デフォルトのため)
                     if (!practiceModule) {
@@ -179,6 +171,34 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (err) {
                 console.error("モジュールの動的インポートに失敗しました:", moduleId, err);
                 alert("機能の読み込みに失敗しました。ページをリロードしてください。");
+            }
+        });
+    });
+
+    // --- 部車リスト / 情報共有(Wiki) の切り替え ---
+    document.querySelectorAll('.collapsible-title').forEach(title => {
+        title.addEventListener('click', async () => {
+            if (title.classList.contains('open')) return; // 開いている方を押しても何もしない
+
+            // 全部閉じてから、押した方だけ開く
+            document.querySelectorAll('.collapsible-title').forEach(t => t.classList.remove('open'));
+            document.querySelectorAll('.collapsible-body').forEach(b => b.classList.add('hidden'));
+            title.classList.add('open');
+            document.getElementById(title.dataset.target).classList.remove('hidden');
+
+            // Wikiを開いたときだけ info.js を読み込んで一覧を表示
+            if (title.dataset.target === 'wiki-section') {
+                try {
+                    if (!infoModule) infoModule = await import('./info.js');
+                    if (!isInfoSetupDone) {
+                        infoModule.setupInfoHandlers(DOMElements);
+                        isInfoSetupDone = true;
+                    }
+                    infoModule.showWikiList(DOMElements);
+                } catch (err) {
+                    console.error('Wikiの読み込みに失敗しました:', err);
+                    alert('Wikiの読み込みに失敗しました。ページをリロードしてください。');
+                }
             }
         });
     });

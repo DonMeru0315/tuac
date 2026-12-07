@@ -62,17 +62,32 @@
         <nav id="main-nav">
             <button class="nav-button" data-module="maintenance-module">整備<br class="sp-br">管理</button> 
             <button class="nav-button" data-module="practice-module">部活<br class="sp-br">日程</button>
-            <button class="nav-button" data-module="info-module">情報<br class="sp-br">共有</button>
+            <button class="nav-button" data-module="want-module">欲しい物<br class="sp-br">リスト</button>
             <button class="nav-button" data-module="tools-module">ツール<br class="sp-br"></button>
             <button class="nav-button" data-module="help-module">部員<br class="sp-br">企業</button>
         </nav>
 
         <main>
             <div id="maintenance-module" class="module-content hidden">
-                <h2>部車リスト</h2>
-                <button id="show-add-vehicle-button" class="primary-button">＋ 部車を新規登録</button>
-                <div id="vehicle-list-container"></div>
+                <h2 class="collapsible-title open" data-target="vehicle-section">部車リスト</h2>
+                <div id="vehicle-section" class="collapsible-body">
+                    <button id="show-add-vehicle-button" class="primary-button">＋ 部車を新規登録</button>
+                    <div id="vehicle-list-container"></div>
+                </div>
+            
+                <h2 class="collapsible-title" data-target="wiki-section">部車Wiki</h2>
+                <div id="wiki-section" class="collapsible-body hidden">
+                    <div id="wiki-tab-content">
+                        <button id="show-add-wiki-button" class="primary-button">＋ Wikiを新規作成</button>
+                        <div style="margin-bottom: 1rem;">
+                            <input type="text" id="wiki-search-input" placeholder="検索" style="width: 100%; border: 2px solid var(--primary);">
+                        </div>
+                        <div id="wiki-list-container"></div>
+                        <div id="wiki-article-view" class="hidden"></div>
+                    </div>
+                </div>
             </div>
+
             <div id="vehicle-detail-view" class="module-content hidden">
                 <div class="detail-header-group">
                     <button id="back-to-list-button">＜ 戻る</button>
@@ -130,16 +145,16 @@
                 <div id="calendar-grid"></div>
             </div>
 
-            <div id="info-module" class="module-content hidden">
-                <h2>情報共有 (Wiki)</h2>
-                <div id="wiki-tab-content">
-                    <button id="show-add-wiki-button" class="primary-button">＋ Wikiを新規作成</button>
-                    <div style="margin-bottom: 1rem;">
-                        <input type="text" id="wiki-search-input" placeholder="検索" style="width: 100%; border: 2px solid var(--primary);">
-                    </div>
-                    <div id="wiki-list-container"></div>
-                    <div id="wiki-article-view" class="hidden"></div>
-                </div>
+            <div id="want-module" class="module-content hidden">
+                <h2>欲しいものリスト</h2>
+                <button id="show-add-wish-button" class="primary-button">＋ 欲しいものを追加</button>
+                <select id="wish-sort">
+                    <option value="limit">リミット順</option>
+                    <option value="created">入力順</option>
+                    <option value="price">値段順（高い順）</option>
+                </select>
+                <div id="wish-total"></div>
+                <div id="wish-list-container"></div>
             </div>
 
             <div id="tools-module" class="module-content hidden">
@@ -587,6 +602,31 @@
                 
                 <div class="modal-buttons">
                     <button type="button" id="delete-part-button" class="delete-button hidden">削除</button>
+                    <div class="modal-buttons-right">
+                        <button type="button" class="cancel-button">キャンセル</button>
+                        <button type="submit">保存する</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="wish-modal" class="modal-background hidden">
+        <div class="modal-content">
+            <h3>欲しいものを追加</h3>
+            <form id="wish-form">
+                <label for="wish-name">欲しいもの</label>
+                <input type="text" id="wish-name" required>
+                <label for="wish-price">値段（円）</label>
+                <input type="number" id="wish-price" min="0" inputmode="numeric" required>
+                <label for="wish-limit">手元に欲しいリミット</label>
+                <input type="date" id="wish-limit" required>
+                <label for="wish-part-number">部品番号 (任意)</label>
+                <input type="text" id="wish-part-number">
+                <label for="wish-link">リンク (任意)</label>
+                <input type="url" id="wish-link" placeholder="https://...">
+                <div class="modal-buttons">
+                    <button type="button" id="delete-wish-button" class="delete-button hidden">削除</button>
                     <div class="modal-buttons-right">
                         <button type="button" class="cancel-button">キャンセル</button>
                         <button type="submit">保存する</button>
