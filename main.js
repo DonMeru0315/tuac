@@ -178,7 +178,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 部車リスト / 情報共有(Wiki) の切り替え ---
     document.querySelectorAll('.collapsible-title').forEach(title => {
         title.addEventListener('click', async () => {
-            if (title.classList.contains('open')) return; // 開いている方を押しても何もしない
+            // 開いている見出しを押したら、その場で閉じる
+            if (title.classList.contains('open')) {
+                title.classList.remove('open');
+                document.getElementById(title.dataset.target).classList.add('hidden');
+                return;
+            }
 
             // 全部閉じてから、押した方だけ開く
             document.querySelectorAll('.collapsible-title').forEach(t => t.classList.remove('open'));

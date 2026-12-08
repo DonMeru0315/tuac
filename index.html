@@ -158,9 +158,8 @@
             </div>
 
             <div id="tools-module" class="module-content hidden">
-                <h2>ツール</h2>
-                <div id="external-tools">
-                    <h3>部品検索ツール</h3>
+                <h2 class="collapsible-title" data-target="external-tools">部品検索ツール</h2>
+                <div id="external-tools" class="collapsible-body hidden">
                     <div class="tool-links">
                         <a href="https://epc-data.com/" target="_blank" rel="noopener noreferrer" class="tool-button epc-data">
                             EPC-data
@@ -172,8 +171,8 @@
                     <p class="tool-note" sytle="color=#888">ⓘ外部サイトが新しいタブで開きます</p>
                 </div>
                 
-                <div id="practice-locations" class="location-dropdown-container">
-                    <h3>練習会 会場マップ</h3>
+                <h2 class="collapsible-title" data-target="practice-locations">練習場所 マップ</h2>
+                <div id="practice-locations" class="location-dropdown-container collapsible-body hidden">
                     <select id="location-select" class="location-select">
                         <option value="" disabled selected>▼ 会場を選択してください</option>
                         <option data-map="https://www.google.com/maps?q=ドライビングパレット那須" data-info="http://dp-nasu.com/04calender/index.html">ドライビングパレット那須</option>
@@ -198,8 +197,8 @@
                     </div>
                 </div>
 
-                <div class="location-dropdown-container" style="margin-top: 1.5rem;">
-                    <h3>学生自動車連盟</h3>
+                <h2 class="collapsible-title" data-target="federation-section">学生自動車連盟</h2>
+                <div id="federation-section" class="location-dropdown-container collapsible-body hidden">
                     <p class="tool-note" style="color: #666; margin-bottom: 0.8rem; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
                         PW: <strong style="user-select: all;">AJSAAGakuren</strong><br>
                         <span style="font-size: 0.75rem;">ⓘ長押ししてコピーし、サイト側で貼り付けてください</span>
@@ -215,16 +214,17 @@
                     </div>
                 </div>
 
-                <div class="location-dropdown-container" style="margin-top: 1.5rem;">
-                    <h3>活動報告書エクスポート<br><span style="font-size: 0.75rem;">ⓘPCのみで出力してください。</span></h3>
+                <h2 class="collapsible-title" data-target="export-section">活動報告書エクスポート</h2>
+                <div id="export-section" class="location-dropdown-container collapsible-body hidden">
+                    <p class="tool-note">ⓘPCのみで出力してください。</p>
                     <div style="margin-bottom: 1.5rem;">
                         <h4 style="margin: 0 0 5px 0; font-size: 0.95rem; color: #555;">【月次】レポート出力</h4>
                         <input type="month" id="export-month" class="location-select" style="margin-bottom:10px;">
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button id="btn-export-month-calendar-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">📅 日程 CSV</button>
-                            <button id="btn-export-month-calendar-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">📅 日程 PDF</button>
-                            <button id="btn-export-month-logs-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">🔧 整備 CSV</button>
-                            <button id="btn-export-month-logs-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">🔧 整備 PDF</button>
+                            <button id="btn-export-month-calendar-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">日程 CSV</button>
+                            <button id="btn-export-month-calendar-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">日程 PDF</button>
+                            <button id="btn-export-month-logs-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">整備 CSV</button>
+                            <button id="btn-export-month-logs-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">整備 PDF</button>
                         </div>
                     </div>
 
@@ -232,10 +232,10 @@
                         <h4 style="margin: 0 0 5px 0; font-size: 0.95rem; color: #555;">【年次】レポート出力</h4>
                         <input type="number" id="export-year" class="location-select" style="margin-bottom:10px;" placeholder="例: 2026">
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button id="btn-export-year-calendar-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">📅 日程 CSV</button>
-                            <button id="btn-export-year-calendar-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">📅 日程 PDF</button>
-                            <button id="btn-export-year-logs-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">🔧 整備 CSV</button>
-                            <button id="btn-export-year-logs-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">🔧 整備 PDF</button>
+                            <button id="btn-export-year-calendar-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">日程 CSV</button>
+                            <button id="btn-export-year-calendar-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">日程 PDF</button>
+                            <button id="btn-export-year-logs-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">整備 CSV</button>
+                            <button id="btn-export-year-logs-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">整備 PDF</button>
                         </div>
                     </div>
                 </div>
@@ -258,7 +258,7 @@
                     <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem;">
                         <a href="https://www.shopmsgarage.com/" target="_blank" rel="noopener noreferrer" style="display: block; padding: 1.2rem; background: linear-gradient(135deg, #fff3e0, #ffe0b2); border: 1px solid var(--accent); border-radius: 8px; text-decoration: none; color: #333; text-align: center; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                             株式会社 大源 様
-                            <div style="font-size: 0.8rem; font-weight: normal; color: #666; margin-top: 5px;">🔗 Webサイトへ</div>
+                            <div style="font-size: 0.8rem; font-weight: normal; color: #666; margin-top: 5px;">Webサイトへ</div>
                         </a>
                     </div>
 
