@@ -3,6 +3,7 @@ let currentVehicleId = null;
 let unsubscribeVehicles = null;
 let navShowModule = null;
 let navShowDetailTab = null;
+const escapeHtml = text => String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // 監査フィールド(作成・更新情報)の生成
 const getAudit = (isNew) => {
@@ -182,7 +183,7 @@ export function fetchVehicles(DE, onVehicleClick) {
         DE.vehicleListContainer.querySelector('.empty-msg')?.remove();
         snap.docChanges().forEach(change => {
             const v = change.doc.data(), id = change.doc.id;
-            const html = `<div class="vehicle-info"><h3>${v.name}${v.nickname ? ` <span class="vehicle-nickname">「${v.nickname}」</span>` : ''}</h3><div class="vehicle-meta"><span class="maker-badge">${v.manufacturer || '未設定'}</span><span class="model-code">${v.modelCode || ''}</span></div></div><div class="vehicle-arrow">›</div>`;
+            const html = `<div class="vehicle-info"><h3>${escapeHtml(v.name)}${v.nickname ? ` <span class="vehicle-nickname">「${escapeHtml(v.nickname)}」</span>` : ''}</h3><div class="vehicle-meta"><span class="maker-badge">${escapeHtml(v.manufacturer || '未設定')}</span><span class="model-code">${escapeHtml(v.modelCode || '')}</span></div></div><div class="vehicle-arrow">›</div>`;
             if (change.type === 'added') { const c = document.createElement('div'); c.className = 'vehicle-card'; c.dataset.id = id; c.innerHTML = html; DE.vehicleListContainer.appendChild(c); }
             else { const c = DE.vehicleListContainer.querySelector(`.vehicle-card[data-id="${id}"]`); if (c) { if (change.type === 'modified') c.innerHTML = html; else c.remove(); } }
         });

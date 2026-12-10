@@ -2,20 +2,32 @@ import { db, firestore, auth } from './firebase-init.js';
 
 let quill;
 let wikiDataCache = []; // 取得したWikiデータを保持しておく配列
-export function setupInfoHandlers(DOMElements) {
-    if (!quill) {
-        quill = new Quill('#wiki-editor', {
-            theme: 'snow',
-            modules: {
-                toolbar: [
-                    [{ 'header': [2, 3, false] }], // 見出し
-                    ['bold', 'color'],             // 太字、文字色
-                    [{ 'list': 'bullet' }, { 'list': 'ordered' }] // 箇条書き、段落番号
-                ]
-            },
+// Quill本体は、エディタを初めて開くときに読み込む
+async function initQuill() {
+    if (quill) return;
+    if (!window.Quill) {
+        await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.quilljs.com/1.3.6/quill.min.js';
+            script.onload = resolve;
+            script.onerror = () => reject(new Error('エディタの読み込みに失敗しました'));
+            document.head.appendChild(script);
         });
     }
-    DOMElements.showAddWikiButton.addEventListener('click', () => {
+    quill = new Quill('#wiki-editor', {
+        theme: 'snow',
+        modules: {
+            toolbar: [
+                [{ 'header': [2, 3, false] }],
+                ['bold', 'color'],
+                [{ 'list': 'bullet' }, { 'list': 'ordered' }]
+            ]
+        },
+    });
+}
+export function setupInfoHandlers(DOMElements) {
+    DOMElements.showAddWikiButton.addEventListener('click', async () => {
+        await initQuill();
         DOMElements.wikiForm.reset();
         DOMElements.wikiForm.querySelector('#wiki-id').value = '';
         loadVehicleOptions();
@@ -259,7 +271,8 @@ export function setupInfoHandlers(DOMElements) {
             form.querySelector('#wiki-notices').value = article.notices || '';
             form.querySelector('#wiki-links').value = article.links || '';
             await loadVehicleOptions(article.targetVehicleId || '');
-            quill.root.innerHTML = article.content;
+            await initQuill();
+            quill.root.innerHTML = DOMPurify.sanitize(article.content);
             DOMElements.wikiModal.querySelector('h3').textContent = 'Wikiを編集';
             DOMElements.wikiModal.classList.remove('hidden');
         }
@@ -412,7 +425,7 @@ async function showWikiArticle(id, DOMElements) {
             </div>
         </div>
         
-        <div class="article-content ql-editor">${article.content}</div>
+        <div class="article-content ql-editor">${DOMPurify.sanitize(article.content)}</div>
         
         ${noticesHtml}
         ${linksHtml}
