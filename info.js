@@ -2,6 +2,9 @@ import { db, firestore, auth } from './firebase-init.js';
 
 let quill;
 let wikiDataCache = []; // 取得したWikiデータを保持しておく配列
+// 保存済みの値(★や💀)は変えず、表示だけ文字にする
+const DIFFICULTY_LABELS = { '★☆☆': '易しい', '★★☆': '普通', '★★★': '難しい', '💀💀💀': '要注意' };
+const getDifficultyLabel = value => DIFFICULTY_LABELS[value] || value || '難易度不明';
 // Quill本体は、エディタを初めて開くときに読み込む
 async function initQuill() {
     if (quill) return;
@@ -47,7 +50,7 @@ export function setupInfoHandlers(DOMElements) {
     imageInput.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        statusSpan.textContent = '⏳ アップロード中...';
+        statusSpan.textContent = 'アップロード中...';
         try {
             const cloudName = 'tuac';
             const uploadPreset = 'club_auto_preset';
@@ -68,15 +71,15 @@ export function setupInfoHandlers(DOMElements) {
                 const index = range ? range.index : quill.getLength();
                 quill.insertEmbed(index, 'image', imageUrl);
                 
-                statusSpan.textContent = '✅ 挿入完了！';
+                statusSpan.textContent = '挿入完了！';
                 setTimeout(() => { statusSpan.textContent = ''; }, 3000);
             } else {
-                statusSpan.textContent = '❌ 失敗しました';
+                statusSpan.textContent = '失敗しました';
             }
 
         } catch (error) {
             console.error('Cloudinaryアップロードエラー:', error);
-            statusSpan.textContent = '❌ エラーが発生しました';
+            statusSpan.textContent = 'エラーが発生しました';
         }
         e.target.value = '';
     });
@@ -365,7 +368,7 @@ function renderWikiList(container, dataArray) {
         item.innerHTML = `
             <div class="wiki-list-title">${article.title}</div>
             <div class="wiki-list-meta">
-                <span class="wiki-difficulty">${article.difficulty || '難易度不明'}</span>
+                <span class="wiki-difficulty">${getDifficultyLabel(article.difficulty)}</span>
                 <span>${article.time || '時間不明'}</span>
                 ${article.targetVehicleName ? `<span>${article.targetVehicleName}</span>` : ''}
                 <span class="wiki-list-updater">${updateInfo}</span>
@@ -385,7 +388,7 @@ async function showWikiArticle(id, DOMElements) {
     const tagsHtml = (article.tags || []).map(t => `<span style="background:#eee; padding:2px 5px; border-radius:4px; margin-right:4px; font-size:0.8rem;">#${t}</span>`).join('');
     const toolsHtml = article.tools ? `<div style="white-space: pre-wrap;">${article.tools}</div>` : '<div style="color:#999;">なし</div>';
     const partsHtml = article.parts ? `<div style="white-space: pre-wrap;">${article.parts}</div>` : '<div style="color:#999;">なし</div>';
-    const noticesHtml = article.notices ? `<div class="wiki-notice-box" style="margin-top: 1.5rem;"><strong>⚠️ 注意点・コツ</strong><br><div style="white-space: pre-wrap; margin-top: 0.5rem;">${article.notices}</div></div>` : '';
+    const noticesHtml = article.notices ? `<div class="wiki-notice-box" style="margin-top: 1.5rem;"><strong>注意点・コツ</strong><br><div style="white-space: pre-wrap; margin-top: 0.5rem;">${article.notices}</div></div>` : '';
 
     let linksHtml = '';
     if (article.links) {

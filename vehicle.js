@@ -154,7 +154,7 @@ export function setupVehicleHandlers(DE, showModule, showDetailTab, onVehicleCli
             });
             await batch.commit(); alert(`${snap.size}件移動しました。`);
             await Promise.all([renderMaintenanceLogs(currentVehicleId, DE), renderKanban(currentVehicleId, DE)]);
-        } catch (e) { alert("処理に失敗しました。"); } finally { btn.disabled = false; btn.textContent = '🔄 完了タスクを履歴に反映'; }
+        } catch (e) { alert("処理に失敗しました。"); } finally { btn.disabled = false; btn.textContent = '完了タスクを履歴に反映'; }
     });
 }
 
@@ -231,7 +231,7 @@ async function renderKanban(vId, DE) {
     snap.forEach(doc => {
         const t = doc.data(); counts[t.status]++;
         const sel = `<select class="quick-status-change" data-id="${doc.id}">${opts.map(o => `<option value="${o.v}" ${t.status === o.v ? 'selected' : ''}>${o.l}</option>`).join('')}</select>`;
-        const d = t.dueDate ? `<span class="task-date">📅 ${t.dueDate.slice(5).replace(/-/g, '/')}</span>` : '';
+        const d = t.dueDate ? `<span class="task-date">${t.dueDate.slice(5).replace(/-/g, '/')}</span>` : '';
         const c = document.getElementById(`kanban-${t.status}`);
         if(c) c.insertAdjacentHTML('beforeend', `<div class="task-card" data-id="${doc.id}"><div class="task-title">${t.title}</div><div class="task-meta"><span>${t.assignee || '未割当'}</span>${d}</div><div class="task-actions" style="margin-top:8px;text-align:right;">${sel}</div></div>`);
     });

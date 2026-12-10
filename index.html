@@ -17,7 +17,7 @@
         <span id="install-prompt-text">ホーム画面に追加してアプリとして使いましょう！</span>
         <div style="display:flex; gap:10px;">
             <button id="install-prompt-btn" class="primary-button" style="margin-bottom:0;">追加</button>
-            <button id="install-prompt-close" class="cancel-button">✖</button>
+            <button id="install-prompt-close" class="cancel-button" aria-label="閉じる"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
     </div>
     <div id="offline-banner" class="offline-banner">オフライン（入力データは保存され、通信回復時に自動同期されます）</div>
@@ -41,7 +41,7 @@
                 <button id="toggle-mode-button">新規登録はこちら</button>
             </div>
             <div id="user-info" class="hidden">
-                <button id="user-menu-button" class="icon-button" aria-label="ユーザーメニュー">👤 </button>                            
+                <button id="user-menu-button" class="icon-button" aria-label="ユーザーメニュー"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>                           
                 <div id="user-dropdown" class="dropdown-menu hidden">
                     <div class="dropdown-header">
                         <p id="dropdown-user-name" class="dropdown-name"></p>
@@ -108,7 +108,7 @@
                 </div>
                 <div id="maintenance-logs-tab" class="detail-tab-content hidden">
                     <button id="show-add-log-button" class="primary-button">＋ 整備・作業履歴を追加</button>
-                    <button id="sync-done-tasks-button" class="primary-button" style="background-color: #6c757d;">🔄 完了タスクを履歴に反映</button>
+                    <button id="sync-done-tasks-button" class="primary-button secondary-button">完了タスクを履歴に反映</button>
                     <div id="maintenance-logs-container"></div>
                 </div>
                 <div id="customizations-tab" class="detail-tab-content hidden">
@@ -221,7 +221,7 @@
                         <h4 style="margin: 0 0 5px 0; font-size: 0.95rem; color: #555;">【月次】レポート出力</h4>
                         <input type="month" id="export-month" class="location-select" style="margin-bottom:10px;">
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button id="btn-export-month-calendar-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">日程 CSV</button>
+                            <button id="btn-export-month-calendar-csv" class="primary-button" style="flex:1; margin:0; background-color:var(--primary);">日程 CSV</button>
                             <button id="btn-export-month-calendar-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">日程 PDF</button>
                             <button id="btn-export-month-logs-csv" class="primary-button" style="flex:1; margin:0; background-color:#28a745;">整備 CSV</button>
                             <button id="btn-export-month-logs-pdf" class="primary-button" style="flex:1; margin:0; background-color:#17a2b8;">整備 PDF</button>
@@ -380,7 +380,7 @@
         <div class="modal-content">
             <div class="modal-header-flex">
                 <h3 class="modal-header-title">予定を追加</h3>
-                <button type="button" id="edit-event-toggle" class="hidden modal-edit-toggle" aria-label="編集する">✏️</button>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
             </div>
             <form id="event-form">
                 <label for="event-title">予定</label>
@@ -454,10 +454,10 @@
         <div style="flex:1;">
             <label for="wiki-difficulty">難易度</label>
             <select id="wiki-difficulty">
-                <option value="★☆☆">★☆☆ (簡単)</option>
-                <option value="★★☆">★★☆ (普通)</option>
-                <option value="★★★">★★★ (難しい)</option>
-                <option value="💀💀💀">💀💀💀 (要注意)</option>
+                <option value="★☆☆">簡単</option>
+                <option value="★★☆">普通</option>
+                <option value="★★★">難しい</option>
+                <option value="💀💀💀">要注意</option>
             </select>
         </div>
         <div style="flex:1;">
@@ -474,8 +474,8 @@
 
     <label>画像を本文に挿入</label>
     <div style="display:flex; gap:10px; align-items: center; margin-bottom: 0.5rem;">
-        <button type="button" id="btn-upload-wiki-image" class="primary-button" style="margin:0; font-size:0.9rem; padding: 0.5rem 1rem; background-color: #6610f2;">
-            📷 画像を選択してアップロード
+        <button type="button" id="btn-upload-wiki-image" class="primary-button" style="margin:0; font-size:0.9rem; padding: 0.5rem 1rem;">
+            画像を選択してアップロード
         </button>
         <span id="wiki-upload-status" style="font-size:0.8rem; color:#666;"></span>
     </div>
@@ -504,7 +504,7 @@
     <div class="modal-content">
         <div class="modal-header-flex">
             <h3 class="modal-header-title">タスクを追加</h3>
-            <button type="button" id="edit-task-toggle" class="hidden modal-edit-toggle" aria-label="編集する">✏️</button>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
         </div>
         <form id="task-form">
             <label for="task-title">作業内容</label>
@@ -648,7 +648,7 @@
     <footer>
         <div class="footer-content">
             <a href="https://docs.google.com/forms/d/e/1FAIpQLScdIjBBcYN6DvGw99G-qUEBCJHQd0gmG6gJp5HdK1aN7KWaIg/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="contact-link">
-                📧 お問い合わせ・バグ報告
+                お問い合わせ・バグ報告
             </a>
             <p class="copyright">© Takushoku Univ. Auto Club</p>
         </div>
