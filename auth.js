@@ -1,6 +1,34 @@
 import { auth, db, firestore} from './firebase-init.js'
 let isLoginMode = true;
 let unsubscribeUserDoc = null; // ログイン中ユーザーのデータ監視用リスナー
+// 学生番号(英字1文字 + 数字5桁 + 入学年度4桁)から入学年度を取り出す
+function parseEnrollYear(studentId) {
+    const normalized = String(studentId || '').normalize('NFKC').trim(); // 全角入力も半角にそろえる
+    const match = normalized.match(/^[A-Za-z]\d{5}(\d{4})$/);
+    if (!match) return null;
+    const year = parseInt(match[1], 10);
+    return (year >= 2000 && year <= new Date().getFullYear() + 1) ? year : null;
+}
+
+// 入学年度・期・学年を返す (2022年入学 = 124期)
+// 管理者(admin)は従来どおり、登録日(createdAt)から計算する
+export function getTermInfo(userData) {
+    const now = new Date();
+    const currentYear = now.getMonth() < 3 ? now.getFullYear() - 1 : now.getFullYear();
+
+    let joinYear = null;
+    if (userData.role !== 'admin') {
+        joinYear = parseEnrollYear(userData.studentId);
+    }
+    // 学生番号から取れない場合(admin・形式が違う番号)は、従来の登録日ベース
+    if (joinYear === null && userData.createdAt) {
+        const date = userData.createdAt.toDate();
+        joinYear = date.getMonth() < 3 ? date.getFullYear() - 1 : date.getFullYear();
+    }
+    if (joinYear === null) return null;
+
+    return { joinYear, term: joinYear - 2022 + 124, grade: currentYear - joinYear + 1 };
+}
 
 export function setupAuthListeners(DOMElements, initializeMainContent, stopVehicleUpdates) {
     // 認証状態の監視
@@ -20,17 +48,10 @@ export function setupAuthListeners(DOMElements, initializeMainContent, stopVehic
                     document.getElementById('dropdown-user-student-id').textContent = `学生番号: ${userData.studentId || '未設定'}`;
                     document.getElementById('dropdown-user-department').textContent = `学部: ${userData.department || '未設定'}`;
                     
-                    if (userData.createdAt) {
-                        const date = userData.createdAt.toDate();
-                        const joinYear = date.getMonth() < 3 ? date.getFullYear() - 1 : date.getFullYear();
-                        const now = new Date();
-                        const currentYear = now.getMonth() < 3 ? now.getFullYear() - 1 : now.getFullYear();
-                        
-                        const term = joinYear - 2022 + 124;
-                        const grade = currentYear - joinYear + 1;
-                        const gradeStr = grade > 4 ? 'OB/OG' : `${grade}年`;
-                        
-                        document.getElementById('dropdown-user-term').textContent = `${term}期生 (${gradeStr})`;
+                    const termInfo = getTermInfo(userData);
+                    if (termInfo) {
+                        const gradeStr = termInfo.grade > 4 ? 'OB/OG' : `${termInfo.grade}年`;
+                        document.getElementById('dropdown-user-term').textContent = `${termInfo.term}期生 (${gradeStr})`;
                     }
                 }
             });

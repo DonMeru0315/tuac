@@ -1,4 +1,4 @@
-import { setupAuthListeners } from './auth.js';
+import { setupAuthListeners, getTermInfo } from './auth.js';
 import { auth, db } from './firebase-init.js';
 document.addEventListener('DOMContentLoaded', () => {
     // DOM要素の取得
@@ -422,16 +422,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const user = doc.data();
                 let joinYear = 0, termNum = 0, grade = 0;
                 
-                // 年度と学年の計算
-                if (user.createdAt) {
-                    const d = user.createdAt.toDate();
-                    joinYear = d.getMonth() < 3 ? d.getFullYear() - 1 : d.getFullYear();
-                    
-                    const now = new Date();
-                    const currentYear = now.getMonth() < 3 ? now.getFullYear() - 1 : now.getFullYear();
-                    
-                    termNum = joinYear - 2022 + 124;
-                    grade = currentYear - joinYear + 1;
+                // 年度・期・学年の計算 (学生番号から。adminは登録日から)
+                const termInfo = getTermInfo(user);
+                if (termInfo) {
+                    joinYear = termInfo.joinYear;
+                    termNum = termInfo.term;
+                    grade = termInfo.grade;
                 }
 
                 // OB/OG判定 (5年以上)
